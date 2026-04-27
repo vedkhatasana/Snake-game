@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+:root {
+    --bg-primary: #050a0e;
+    --bg-secondary: #0a1520;
+    --bg-panel: #0d1b2a;
+    --accent: #00ff88;
+    --accent-dim: #00cc6a;
+    --accent-glow: rgba(0, 255, 136, 0.15);
+    --food-color: #ff4d6d;
+    --food-glow: rgba(255, 77, 109, 0.3);
+    --snake-color: #00ff88;
+    --border-color: rgba(0, 255, 136, 0.2);
+    --border-active: rgba(0, 255, 136, 0.5);
+    --text-primary: #e0fff0;
+    --text-secondary: rgba(0, 255, 136, 0.6);
+    --text-muted: rgba(224, 255, 240, 0.35);
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 40px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+}
+
+html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Share Tech Mono', monospace;
+}
+
+body {
+    background-color: var(--bg-primary);
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(0, 255, 136, 0.04) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(0, 100, 255, 0.03) 0%, transparent 50%);
+    min-height: 100vh;
+}
+
+main, section {
+    width: 100%;
+    height: 100%;
+}
+
+section {
+    padding: var(--space-xl) var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    gap: var(--space-md);
+}
+
+/* ── Header bar ── */
+.infos {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.info {
+    flex: 1;
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-panel);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+.info::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.6;
+}
+
+.info:hover {
+    border-color: var(--border-active);
+}
+
+.info h3 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.info span {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+}
+
+/* ── Board ── */
+.board {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    grid-template-rows: repeat(auto-fill, minmax(50px, 1fr));
+    background-color: var(--bg-secondary);
+    position: relative;
+    overflow: hidden;
+}
+
+.board::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+}
+
+/* ── Blocks ── */
+.block {
+    border: 1px solid rgba(0, 255, 136, 0.07);
+    transition: background-color 0.08s ease;
+}
+
+.fill {
+    background-color: var(--snake-color);
+    border-color: var(--accent-dim);
+    box-shadow: inset 0 0 8px rgba(0, 255, 136, 0.3);
+}
+
+.food {
+    background-color: var(--food-color);
+    border-color: rgba(255, 77, 109, 0.5);
+    border-radius: 50%;
+    box-shadow: inset 0 0 6px rgba(255, 77, 109, 0.4);
+    animation: foodPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes foodPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* ── Buttons ── */
+.btn {
+    padding: var(--space-sm) var(--space-xl);
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-md);
+    color: var(--accent);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.btn:hover {
+    color: var(--bg-primary);
+    transform: translateY(-1px);
+}
+
+.btn:hover::before {
+    opacity: 1;
+}
+
+.btn span {
+    position: relative;
+    z-index: 1;
+}
+
+.btn-start span,
+.btn-restart span {
+    position: relative;
+    z-index: 1;
+}
+
+.btn-start,
+.btn-restart {
+    position: relative;
+}
+
+.btn:hover {
+    color: var(--bg-primary);
+}
+
+/* ── Modal ── */
+.modal {
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
+    top: 0;
+    background-color: rgba(5, 10, 14, 0.85);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal .start-game,
+.modal .game-over {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xl);
+    padding: var(--space-2xl) 60px;
+    border: 1px solid var(--border-active);
+    border-radius: var(--radius-lg);
+    background: var(--bg-panel);
+    position: relative;
+    overflow: hidden;
+    min-width: 340px;
+    text-align: center;
+}
+
+.modal .start-game::before,
+.modal .game-over::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.modal .start-game::after,
+.modal .game-over::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.4;
+}
+
+.modal h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.modal .game-over h3 {
+    color: var(--food-color);
+}
+
+.modal .game-over {
+    display: none;
+}
+
+/* ── Scanline overlay ── */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.04) 2px,
+        rgba(0, 0, 0, 0.04) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+}
